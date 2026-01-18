@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SLL33 INTERNET</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700&display=swap');
+*{box-sizing:border-box;font-family:'Noto Sans Lao',sans-serif}
+
+body{
+  background:#222;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* ===== Edit Panel ===== */
+.panel{
+  width:360px;
+  background:#fff;
+  border:2px solid #b30000;
+  padding:10px;
+  margin-bottom:14px;
+}
+.panel label{
+  font-weight:600;
+  display:block;
+  margin-top:6px;
+}
+.panel input{
+  width:100%;
+  padding:6px;
+  font-size:15px;
+  margin-top:4px;
+}
+.panel button{
+  width:100%;
+  margin-top:8px;
+  padding:8px;
+  font-weight:700;
+  background:#c80000;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+}
+
+/* ===== Bill ===== */
+.bill{
+  width:360px;
+  background:#fff;
+  border:2px solid #b30000;
+}
+
+.bill-header{
+    width: 100%;
+    height: 130px;
+  background:#c80000;
+  color:#fff;
+  padding:8px;
+  text-align:center;
+}
+
+.logo-box{
+  display:flex;
+  justify-content:center;
+  margin-bottom:4px;
+}
+.logo-box img{
+  width:50px;
+  max-width:70%;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35));
+}
+
+.bill-header .date{
+
+  font-size:13px;
+}
+
+.bill-header h2{
+  margin:4px 0;
+  font-size:20px;
+}
+
+/* ===== Table ===== */
+.bill-table{
+  width:100%;
+  border-collapse:collapse;
+}
+.bill-table td{
+  border:1px solid #000;
+  padding:6px;
+  font-size:16px;
+}
+.label{
+  background:#f2f2f2;
+  font-weight:600;
+}
+.value{
+  font-weight:700;
+  text-align:center;
+  font-size:18px;
+}
+
+/* ===== Info ===== */
+.info-row{
+  border-top:1px solid #000;
+  padding:6px;
+  display:flex;
+  justify-content:space-between;
+  font-size:14px;
+}
+
+/* ===== Note ===== */
+.note{
+  border-top:1px solid #000;
+  padding:8px;
+  font-size:14px;
+  line-height:1.4em;
+}
+
+/* ===== Footer ===== */
+.footer{
+  border-top:1px solid #000;
+  padding:6px;
+  text-align:center;
+  font-size:13px;
+}
+
+/* ===== Print ===== */
+@media print{
+  body *{visibility:hidden}
+  .bill,.bill *{visibility:visible}
+  .bill{position:absolute;top:0;left:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== EDIT PANEL ===== -->
+<div class="panel">
+  <label>ຊື່ຜູ້ໃຊ້</label>
+  <input id="nameInput" placeholder="ใส่ชื่อ">
+
+  <label>ຈຳນວນເງິນ</label>
+  <input id="amountInput" type="number" value="21">
+
+  <button onclick="updateInfo()">ອັບເດດ / ສຸ່ມລະຫັດ</button>
+  <!-- <button onclick="copyAll()">📋 ຄັດລອກ</button> -->
+  <!-- <button onclick="window.print()">🖨️ ພິມ</button> -->
+</div>
+
+<!-- ===== BILL ===== -->
+<div class="bill">
+  <div class="bill-header">
+    <div class="logo-box">
+      <img src="sll-logo.png" alt="SLL INTERNET">
+    </div>
+    <div class="date" id="datetime"></div>
+    <h3>SLL33 INTERNET</h2>
+  </div>
+
+  <table class="bill-table">
+    <tr>
+      <td class="label">ຜູ້ໃຊ້</td>
+      <td class="value" id="nameDisplay">-</td>
+    </tr>
+    <tr>
+      <td class="label">ລະຫັດ</td>
+      <td class="value" id="codeDisplay">-</td>
+    </tr>
+    <tr>
+      <td class="label">ເຄຣດິດ</td>
+      <td class="value" id="amountDisplay">-</td>
+    </tr>
+  </table>
+
+  <div class="info-row">
+    <span>📞 2098457889</span>
+    <span>📘 SII TK Net</span>
+  </div>
+
+  <div class="note" id="noteBox"></div>
+
+  <div class="footer">
+    ຂອບໃຈທີ່ໃຊ້ບໍລິການ
+  </div>
+</div>
+
+<script>
+function updateInfo(){
+  const name=nameInput.value||"ບໍ່ມີຊື່";
+  const amount=Number(amountInput.value)||0;
+  const code=Math.floor(10000+Math.random()*90000);
+
+  nameDisplay.textContent=name;
+  amountDisplay.textContent=amount.toLocaleString("lo-LA")+" ບາດ";
+  codeDisplay.textContent=code;
+
+  const tax=amount>=30000?amount*0.2:700;
+  noteBox.textContent=
+`ເເຈ໊ກພ໋ອດ 30,000ບາດ ຂື້ນໄປຫັກ20%
+ສຳລັບຟຣີເກມ,ບິກວິນ,ຈ່າຍສູງສຸດ300,000ບາດ
+ເຫຼດເງີນ  ${tax.toLocaleString("lo-LA")} THB`;
+}
+
+function updateTime(){
+  const n=new Date();
+  datetime.textContent=
+    n.toLocaleDateString("en-GB")+" "+n.toLocaleTimeString("en-GB");
+}
+setInterval(updateTime,1000);
+updateTime();
+
+function copyAll(){
+  const text=
+`${datetime.textContent}
+${nameDisplay.textContent}
+${codeDisplay.textContent}
+${amountDisplay.textContent}
+${noteBox.textContent}`;
+  navigator.clipboard.writeText(text);
+  alert("ຄັດລອກແລ້ວ");
+}
+</script>
+
+</body>
+</html>
